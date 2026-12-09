@@ -1,4 +1,4 @@
-\# Differential Games and Applications in Marketing
+# Differential Games and Applications in Marketing
 
 
 
@@ -6,23 +6,23 @@ This repository contains my Bachelor's Degree Thesis in Mathematical Engineering
 
 
 
-\## Project Overview
+## Project Overview
 
 The goal of this work is to model the competitive dynamics between two companies fighting for market share over time. Starting from differential game theory overview, the thesis finds the optimal marketing investment strategies for both players.
 
 
 
-\## Repository Structure
+## Repository Structure
 
-\*   `Elaborato\_Finale.pdf`: The complete thesis document (in Italian).
+*   `Elaborato\_Finale.pdf`: The complete thesis document (in Italian).
 
-\*   `tesi.m`: The MATLAB script containing the mathematical model, the numerical resolution of the differential equations, and the plots of the optimal strategies.
+*   `tesi.m`: The MATLAB script containing the mathematical model, the numerical resolution of the differential equations, and the plots of the optimal strategies.
 
-* &#x20;'Figures': The folder in which the output figures are stored
+*   'Figures': The folder in which the output figures are stored
 
 
 
-\## How to run the code
+## How to run the code
 
 The code requires MATLAB (no additional toolboxes are needed).
 
