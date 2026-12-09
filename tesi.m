@@ -118,34 +118,6 @@ ylabel('u^2(x)');
 title('Controllo ottimale per azienda evasore');
 grid on;
 
-% %% 7. Simulazione in avanti della dinamica con il controllo feedback
-% % Scelta di uno stato iniziale per la simulazione
-% x_init = 0.0; % Può essere variato
-% x_sim = zeros(Nt,1);
-% x_sim(1) = x_init;
-% 
-% % Per la simulazione, usiamo il controllo ottimo al tempo corrente interpolato
-% for n = 1:Nt-1
-%     % Interpolazione dei controlli ottimali a tempo t(n) per lo stato attuale x_sim(n)
-%     u1_current = interp1(X, U1(:,n), x_sim(n), 'linear', 'extrap');
-%     u2_current = interp1(X, U2(:,n), x_sim(n), 'linear', 'extrap');
-% 
-%     % Calcolo della dinamica (stessa forma del modello)
-%     f_current = u1_current * sqrt(max(0, 1 - x_sim(n))) - u2_current * sqrt(max(0, x_sim(n))) ...
-%                 + alpha*(x0 - x_sim(n));
-%     % Integrazione in avanti (metodo di Eulero)
-%     x_sim(n+1) = x_sim(n) + dt * f_current;
-%     % Forzo la simulazione a rimanere in [0,1]
-%     x_sim(n+1) = min(max(x_sim(n+1), 0), 1);
-% end
-% 
-% %% 8. Visualizzazione della simulazione della quota di mercato nel tempo
-% figure;
-% plot(time, x_sim, 'k-', 'LineWidth', 2);
-% xlabel('Tempo');
-% ylabel('Quota di mercato x(t)');
-% title('Simulazione della dinamica ottimale con controllo feedback');
-% grid on;
 
 x_init = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0];  % Diversi stati iniziali
 num_x0 = length(x_init);  % Numero di x0
@@ -177,7 +149,7 @@ for j = 1:num_x0
     x_sim_all(:,j) = x_sim;
 end
 
-%% 8. Visualizzazione della simulazione
+%% 7. Visualizzazione della simulazione
 figure('Position', [100 100 800 500]);
 hold on;
 colors = lines(num_x0);
@@ -191,7 +163,7 @@ legend(arrayfun(@(x) sprintf('x_0 = %.2f', x), x_init, 'UniformOutput', false));
 grid on;
 
 
-%% 7. Distanza da x0 nel tempo
+%% 8. Distanza da x0 nel tempo
 dist = abs(x_sim_all - x0);
 figure('Position',[150 150 900 500]); hold on;
 for j = 1:num_x0
@@ -202,7 +174,7 @@ title('Distanza dalla quota target x_0');
 legend(arrayfun(@(x) sprintf('x_0=%.2f',x), x_init, 'UniformOutput', false), 'Location','eastoutside');
 grid on;
 
-%% 8. Velocità 
+%% 9. Velocità 
 vel = diff(x_sim_all)/dt;
 time_vel = time(1:end-1);
 figure('Position',[200 200 900 500]); hold on;
